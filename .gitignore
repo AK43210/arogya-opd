@@ -2,7 +2,16 @@
 .idea/
 local.properties
 **/build/
-tools/
+tools/*
+!tools/storage-spike.js
+!tools/storage-session.js
+!tools/storage-migration.js
+!tools/migration-worker.js
+!tools/consultation-commands.js
+!tools/consultation-ui.js
+!tools/store-commands.js
+!tools/development-app.html
+!tools/development-app.js
 gradle-*-bin.zip*
 *.iml
 
