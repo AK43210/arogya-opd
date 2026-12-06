@@ -4,7 +4,10 @@ const assert = require('assert'), fs = require('fs');
 (async () => {
   const server = createServer().listen(0,'127.0.0.1');await new Promise(resolve => server.on('listening',resolve));let browser;
   try {
-    browser = await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+    const executablePath = process.env.AROGYA_BROWSER_PATH;
+    const windowsEdge = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+    const browserPath = executablePath || (process.platform === 'win32' && fs.existsSync(windowsEdge) ? windowsEdge : undefined);
+    browser = await chromium.launch({executablePath:browserPath,headless:true});
     const context = await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
     await context.addInitScript(() => {window.confirm = () => true;localStorage.setItem('arogya_patients','production-sentinel-do-not-read');});
     const page = await context.newPage(), errors = [];page.on('pageerror',error => errors.push(error.message));
